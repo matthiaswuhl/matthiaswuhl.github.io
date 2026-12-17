@@ -30,11 +30,11 @@ html{scroll-padding-top:72px;scroll-behavior:smooth}
 .draft{background:#fff4c2;color:#3d3200;font-size:14px;padding:8px 20px;text-align:center}
 nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:4px;overflow-x:auto;height:60px}
-nav b{font-family:Newsreader,Georgia,serif;font-weight:500;font-size:20px;margin-right:auto;white-space:nowrap;padding-right:20px}
+nav b{flex:none;font-family:Newsreader,Georgia,serif;font-weight:500;font-size:20px;margin-right:auto;white-space:nowrap;padding-right:20px}
 nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 11px;font-size:14.5px}
 nav a:hover{color:var(--ink)}
 </style>
-<nav><div class="wrap"><b>Matthias W. Uhl</b><a href="#research">Research</a><a href="#publications">Publications</a><a href="#supervision">Supervision</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a></div></nav>
+<nav><div class="wrap"><b>Matthias W. Uhl</b><a href="#research">Research</a><a href="#current-research">Current research</a><a href="#publications">Publications</a><a href="#supervision">Supervision</a><a href="#teaching">Teaching</a><a href="#contact">Contact</a></div></nav>
 
 <style>
 header{padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px);border-bottom:1px solid var(--line)}
@@ -113,6 +113,28 @@ h3{font-size:24px;margin-bottom:12px}
 </div></section>
 
 <style>
+.cur{list-style:none;margin:0;padding:0}
+.cur li{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:8px 40px;padding:18px 0;border-top:1px solid var(--line)}
+.cur li:last-child{border-bottom:1px solid var(--line)}
+.cur b{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:21px;line-height:1.3}
+.cur span{color:var(--mute)}
+@media(max-width:640px){.cur li{grid-template-columns:1fr}}
+</style>
+<section id="current-research"><div class="wrap">
+<h2>Current research</h2>
+<div>
+<p class="lede">Ongoing projects, described by topic. Individual papers appear under Publications once they are accepted.</p>
+<ul class="cur">
+<li><b>Humans and AI in investment decisions</b><span>How judgment, responsibility and oversight are shared when AI systems take part in the investment process.</span></li>
+<li><b>Reliable AI and machine-learning signals</b><span>When model-based forecasts and text signals can be trusted, and how to test them honestly out of sample.</span></li>
+<li><b>Text data for markets and the macroeconomy</b><span>Using news and other text to read economic and market conditions earlier than standard data allow.</span></li>
+<li><b>Integrated portfolio decisions</b><span>How institutional investors bring allocation, risk and implementation together in one decision framework.</span></li>
+<li><b>Information and market dynamics</b><span>How prices respond to information, including in extreme market episodes.</span></li>
+</ul>
+</div>
+</div></section>
+
+<style>
 .filt{display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 18px;border-bottom:1px solid var(--line)}
 .filt button{font:inherit;font-size:14.5px;min-height:44px;padding:8px 0;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--mute);cursor:pointer}
 .filt button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
@@ -181,10 +203,12 @@ h3.sub{font-size:26px;margin:52px 0 4px}
 .steps p{margin:2px 0 0;color:var(--mute);font-size:15.5px}
 .note{font-size:14px;color:var(--mute);margin-top:18px}
 .past{margin-top:44px}
-.past table{width:100%;border-collapse:collapse;font-size:15px}
-.past th,.past td{text-align:left;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
-.past th{color:var(--mute);font-weight:500}
-.past td{color:var(--mute);font-style:italic}
+.past table{width:100%;border-collapse:collapse;font-size:15.5px}
+.past th,.past td{text-align:left;vertical-align:top;padding:12px 16px 12px 0;border-bottom:1px solid var(--line)}
+.past th{color:var(--mute);font-weight:500;font-size:14px}
+.past td:first-child{color:var(--mute);font-variant-numeric:tabular-nums;width:64px}
+.past td:last-child{white-space:nowrap;color:var(--mute)}
+@media(max-width:640px){.past thead{display:none}.past tr{display:grid;grid-template-columns:auto 1fr;column-gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.past td{border:0;padding:0}.past td:nth-child(2){grid-column:1/-1;grid-row:2;margin-top:4px}.past td:last-child{white-space:normal}}
 @media(max-width:640px){.topics{grid-template-columns:1fr}}
 </style>
 <section id="supervision"><div class="wrap">
@@ -193,7 +217,7 @@ h3.sub{font-size:26px;margin:52px 0 4px}
 <p class="lede" style="color:var(--ink);font-family:Newsreader,Georgia,serif;font-size:21px;line-height:1.45">I supervise Master and PhD theses in quantitative finance at the Department of Finance, University of Zurich. I look for students who want to answer a clear empirical question with real data, and who care whether a result would hold up in practice.</p>
 <h3>Topics I welcome</h3>
 <div class="topics">
-<div><b>News sentiment and NLP signals</b><span>Predicting returns, volatility, tail risk or macro data from news; robustness and look-ahead bias in LLM-based sentiment.</span></div>
+<div><b>News sentiment and NLP signals</b><span>Predicting returns, volatility, tail risk or macro data from news; reliability of LLM-based text measures.</span></div>
 <div><b>AI and LLMs in investing</b><span>AI agents as decision-makers, model disagreement and shared errors, AI support for analysts and investment committees.</span></div>
 <div><b>Portfolio construction</b><span>Optimization with transaction costs, hierarchical and regime-based allocation, factor timing, total portfolio approach.</span></div>
 <div><b>Behavioral asset pricing</b><span>Over- and underreaction, earnings announcements, bubbles and crash exits, M&amp;A and event studies.</span></div>
@@ -206,6 +230,33 @@ h3.sub{font-size:26px;margin:52px 0 4px}
 <li><div><b>From thesis to paper.</b><p>Where results are strong, we can work toward a joint journal submission after the thesis is graded.</p></div></li>
 </ol>
 <p class="note">Theses use data available through the university. Proprietary data I use under licence cannot be shared with students.</p>
+<div class="past">
+<h3>Supervised theses</h3>
+<table class="th">
+<thead><tr><th>Year</th><th>Title</th><th>Student</th></tr></thead>
+<tbody>
+<tr><td>2026</td><td>Implementing Daily News Sentiment via Ex-Ante Transaction Cost Optimization</td><td>Steve Nikitas</td></tr>
+<tr><td>2026</td><td>Tail-Risk Prediction via Regime-Aware Deep Learning from Multi-Asset Sentiment Dynamics</td><td>Rudolf Klemetti</td></tr>
+<tr><td>2026</td><td>ESG Sentiment: An Analysis of Earnings Calls of Swiss Companies over 15 Years</td><td>Maurice Hess</td></tr>
+<tr><td>2025</td><td>Four-fold News Sentiment and Stock Returns (PhD paper, JPM)</td><td>Ming Deng</td></tr>
+<tr><td>2025</td><td>From Innovation to Default: Impact of Patent Activity on Credit Risk</td><td>Anton Aleynikov</td></tr>
+<tr><td>2025</td><td>Sentiment-Driven Factor Timing: Applying News Sentiment to Fama-French Factors</td><td>Fabian Mugrauer</td></tr>
+<tr><td>2024</td><td>Forecasting inflation using sentiment (PhD paper, Economics Letters)</td><td>Patrick Eugster</td></tr>
+<tr><td>2024</td><td>Beating the Market with Sector Rotation Investments using News Sentiment</td><td>Oguz Han Sayar</td></tr>
+<tr><td>2024</td><td>Navigating Interest Rate Dynamics: The Role of News Sentiment in the Affine Arbitrage-Free Term Structure Model Framework</td><td>Kristof Kleschpis</td></tr>
+<tr><td>2024</td><td>Regime Shifts and Asset Allocation: Utilizing News Sentiment in SAA and TAA Frameworks</td><td>Marco Bischoff</td></tr>
+<tr><td>2023</td><td>News Sentiment as a Risk Factor in the G10 Currency Market</td><td>Daniel Kotas</td></tr>
+<tr><td>2023</td><td>Carrying the News: The Impact of Sentiment on the Dollar Carry Trade</td><td>Chaoran Xu</td></tr>
+<tr><td>2023</td><td>Evaluating the Predictive Power of Dictionary News Sentiment and Commercially Provided Sentiment on Equity Volatility</td><td>Sébastien Denis Zurbriggen</td></tr>
+<tr><td>2023</td><td>Technical analysis: Novel insights on contrarian trading (PhD paper, European Financial Management)</td><td>Patrick Eugster</td></tr>
+<tr><td>2023</td><td>Dynamics of News Sentiment and Equity Market Volatility</td><td>Dominic Krummenacher</td></tr>
+<tr><td>2023</td><td>Using stock-specific news sentiment to quantify market over- and underreaction</td><td>Joël Zanetti</td></tr>
+<tr><td>2022</td><td>Macro versus stock-specific news sentiment and tail events</td><td>Flurin Jurt</td></tr>
+<tr><td>2021</td><td>Ahead or behind the curve: The impact of public and private information in option-implied sentiment</td><td>Santiago Walliser</td></tr>
+<tr><td>2021</td><td>Assessing the Connection Between News Sentiments of Mergers and Acquisition Announcements and Stock Returns</td><td>Dmitry Tarasov</td></tr>
+<tr><td>2020</td><td>High Frequency Effects of News Sentiment on FX Shocks</td><td>Miha Kebe</td></tr>
+</tbody></table>
+</div>
 </div>
 </div></section>
 
